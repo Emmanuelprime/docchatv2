@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}Register - PdocChat{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-5 col-md-7">
+        <div class="card auth-card">
+            <div class="card-header text-center py-4">
+                <h3 class="auth-title mb-0">Create Your Account</h3>
+                <p class="text-muted mt-2">Join our AI-powered conversation platform</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('auth.register') }}" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user me-1 text-primary"></i>Username
+                        </label>
+                        <input type="text" name="username" id="username" class="form-control form-control-lg" 
+                               placeholder="Enter your username" required>
+                        <div class="invalid-feedback">
+                            Please choose a username.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope me-1 text-primary"></i>Email Address
+                        </label>
+                        <input type="email" name="email" id="email" class="form-control form-control-lg" 
+                               placeholder="Enter your email" required>
+                        <div class="invalid-feedback">
+                            Please provide a valid email address.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-1 text-primary"></i>Password
+                        </label>
+                        <input type="password" name="password" id="password" class="form-control form-control-lg" 
+                               placeholder="Create a strong password" required>
+                        <div class="form-text">Use at least 8 characters with a mix of letters, numbers and symbols.</div>
+                        <div class="invalid-feedback">
+                            Please provide a password.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label">
+                            <i class="fas fa-check-circle me-1 text-primary"></i>Confirm Password
+                        </label>
+                        <input type="password" name="confirm_password" id="confirm_password" 
+                               class="form-control form-control-lg" placeholder="Confirm your password" required>
+                        <div class="invalid-feedback">
+                            Passwords must match.
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="mb-0 text-muted">Already have an account? 
+                        <a href="{{ url_for('auth.login') }}" class="text-primary fw-bold">Sign in here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4 p-3 text-center">
+            <p class="small text-muted">
+                By registering, you agree to our 
+                <a href="{{url_for('main.terms_of_service')}}" class="text-primary">Terms of Service</a> and 
+                <a href="{{url_for('main.policy')}}" class="text-primary">Privacy Policy</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+    
+    .auth-card .card-header {
+        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        border-bottom: none;
+    }
+    
+    .auth-title {
+        font-weight: 700;
+        font-size: 1.75rem;
+    }
+    
+    .form-control-lg {
+        padding: 0.875rem 1.25rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--light-border);
+        transition: all 0.2s ease;
+    }
+    
+    .form-control-lg:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15);
+    }
+    
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(79, 70, 229, 0.2);
+    }
+    
+    @media (max-width: 576px) {
+        .auth-card {
+            border-radius: 0.75rem;
+        }
+        
+        .auth-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<script>
+    // Form validation
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.needs-validation');
+        
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            // Check if passwords match
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm_password');
+            
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity("Passwords must match");
+                event.preventDefault();
+                event.stopPropagation();
+            } else {
+                confirmPassword.setCustomValidity("");
+            }
+            
+            form.classList.add('was-validated');
+        }, false);
+        
+        // Clear custom validation when user types
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            this.setCustomValidity("");
+        });
+    });
+</script>
+{% endblock %}

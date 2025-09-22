@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+{% block title %}Home - PdocChat{% endblock %}
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75 py-5">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Intelligent Conversations <span class="text-gradient">Powered by AI</span></h1>
+                <p class="lead mb-4">PdocChat combines advanced AI with your documents to provide insightful, context-aware conversations. Upload PDFs, ask questions, and get accurate answers drawn directly from your content.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg px-4 py-2">
+                            <i class="fas fa-comments me-2"></i>Start Chatting
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg px-4 py-2">
+                            <i class="fas fa-star me-2"></i>Explore Features
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-4 py-2">
+                            <i class="fas fa-user-plus me-2"></i>Get Started
+                        </a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg px-4 py-2">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-visual mt-5 mt-lg-0">
+                    <div class="floating-chat">
+                        <div class="chat-bubble left">How can I help you today?</div>
+                        <div class="chat-bubble right">Tell me about RAG technology</div>
+                        <div class="chat-bubble left">RAG (Retrieval-Augmented Generation) combines...</div>
+                    </div>
+                    <div class="robot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="features" class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need for intelligent document-based conversations</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>PDF Integration</h3>
+                    <p>Upload and extract knowledge from your PDF documents. Our AI processes and understands your content for meaningful conversations.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Context-Aware AI</h3>
+                    <p>Our RAG technology understands context and provides accurate responses based on your uploaded documents and conversation history.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Session Management</h3>
+                    <p>Organize your conversations into separate sessions. Switch between different topics or documents seamlessly.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your documents and conversations are secure. We prioritize your privacy and data protection.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Responses</h3>
+                    <p>Get instant answers to your questions without sacrificing accuracy or relevance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>API Access</h3>
+                    <p>Developers can integrate our RAG capabilities into their own applications with our comprehensive API.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works py-5 bg-dark2">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to intelligent conversations</p>
+        </div>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Upload Documents</h3>
+                    <p>Start by uploading your PDF documents. Our system will process and index the content for retrieval.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Ask Questions</h3>
+                    <p>Ask natural language questions about your documents. The AI understands context and intent.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Answers</h3>
+                    <p>Receive accurate, document-based answers with citations from your uploaded content.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Users Say</h2>
+            <p class="section-subtitle">Discover why people love our PdocChat</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "This chatbot transformed how we interact with our documentation. It's like having an expert always available."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-details">
+                            <h5>Sarah Johnson</h5>
+                            <p>Data Scientist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The session management feature is brilliant. I can keep different projects completely separate and organized."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-details">
+                            <h5>Michael Chen</h5>
+                            <p>Research Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Uploading PDFs and getting immediate answers has saved our team hours of manual searching every week."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-details">
+                            <h5>Emma Rodriguez</h5>
+                            <p>Product Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5 bg-primary">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Ready to Transform Your Document Interactions?</h2>
+                <p class="lead mb-4">Join thousands of users who are already having smarter conversations with their documents</p>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-light btn-lg px-5 py-3">
+                        <i class="fas fa-comments me-2"></i>Start Chatting Now
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg px-5 py-3">
+                        <i class="fas fa-user-plus me-2"></i>Create Free Account
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        padding: 3rem 0;
+        background: linear-gradient(135deg, var(--dark-1) 0%, var(--dark-2) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .min-vh-75 {
+        min-height: 75vh;
+    }
+    
+    .text-gradient {
+        background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-visual {
+        position: relative;
+    }
+    
+    .floating-chat {
+        background: var(--dark-3);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        max-width: 320px;
+        margin: 0 auto;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 2;
+    }
+    
+    .chat-bubble {
+        padding: 0.75rem 1rem;
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        max-width: 80%;
+        position: relative;
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+    }
+    
+    .chat-bubble.left {
+        background: var(--primary);
+        color: white;
+        border-bottom-left-radius: 0.25rem;
+        margin-right: auto;
+    }
+    
+    .chat-bubble.right {
+        background: var(--dark-4);
+        color: var(--light-text);
+        border-bottom-right-radius: 0.25rem;
+        margin-left: auto;
+    }
+    
+    .chat-bubble:nth-child(1) {
+        animation-delay: 0.5s;
+    }
+    
+    .chat-bubble:nth-child(2) {
+        animation-delay: 1s;
+    }
+    
+    .chat-bubble:nth-child(3) {
+        animation-delay: 1.5s;
+    }
+    
+    .robot-avatar {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 2rem auto;
+        font-size: 3rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        animation: pulse 2s infinite ease-in-out;
+    }
+    
+    .features-section {
+        background: var(--dark-2);
+    }
+    
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 3px;
+    }
+    
+    .section-subtitle {
+        color: var(--light-gray);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .feature-card {
+        background: var(--dark-3);
+        border-radius: 1rem;
+        padding: 2rem;
+        height: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+        margin-bottom: 1.5rem;
+    }
+    
+    .feature-card h3 {
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .feature-card p {
+        color: var(--light-gray);
+    }
+    
+    .bg-dark2 {
+        background: var(--dark-3);
+    }
+    
+    .step-card {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+    
+    .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 1.5rem;
+    }
+    
+    .step-card h3 {
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .step-card p {
+        color: var(--light-gray);
+    }
+    
+    .testimonials {
+        background: var(--dark-2);
+    }
+    
+    .testimonial-card {
+        background: var(--dark-3);
+        border-radius: 1rem;
+        padding: 2rem;
+        height: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-left: 1.5rem;
+    }
+    
+    .testimonial-text::before {
+        content: '"';
+        font-size: 3rem;
+        color: var(--primary);
+        position: absolute;
+        left: 0;
+        top: -1rem;
+        opacity: 0.3;
+        font-family: Georgia, serif;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+    }
+    
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--dark-4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        color: var(--primary);
+    }
+    
+    .author-details h5 {
+        margin-bottom: 0.25rem;
+    }
+    
+    .author-details p {
+        color: var(--light-gray);
+        margin-bottom: 0;
+        font-size: 0.9rem;
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .hero-section .display-4 {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .hero-buttons {
+            justify-content: center;
+        }
+        
+        .floating-chat {
+            max-width: 280px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe feature cards
+        document.querySelectorAll('.feature-card').forEach(function(card) {
+            observer.observe(card);
+        });
+        
+        // Observe step cards
+        document.querySelectorAll('.step-card').forEach(function(card) {
+            observer.observe(card);
+        });
+        
+        // Observe testimonial cards
+        document.querySelectorAll('.testimonial-card').forEach(function(card) {
+            observer.observe(card);
+        });
+    });
+</script>
+{% endblock %}
