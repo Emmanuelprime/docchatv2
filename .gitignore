@@ -1,0 +1,40 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.mypy_cache
+*.__pycache__
+
+# Environment files
+.env
+*.env
+
+# Virtual environment
+venv/
+ENV/
+env/
+.ai-now/
+
+# Database files
+*.sqlite3
+instance/
+
+# Flask specific
+migrations/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+# PyCharm settings
+.idea/
+
+# Node modules (if using frontend tools)
+node_modules/
